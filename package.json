@@ -1,0 +1,17 @@
+{
+  "name": "tang-poetry-karuta",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "歌牌大作戰・絕句篇 — 古風書案純點擊競技唐詩花牌網頁版",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "audio": "python scripts/generate_audio.py",
+    "optimize-assets": "python scripts/optimize_web_assets.py"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="18" y="8" width="92" height="112" rx="8" fill="#1d4d32" stroke="#d4af37" stroke-width="4"/>
+  <rect x="28" y="18" width="72" height="92" rx="3" fill="#faf6ee"/>
+  <text x="64" y="58" text-anchor="middle" font-family="serif" font-size="34" font-weight="bold" fill="#1a1a1a">唐</text>
+  <text x="64" y="96" text-anchor="middle" font-family="serif" font-size="34" font-weight="bold" fill="#1a1a1a">詩</text>
+</svg>

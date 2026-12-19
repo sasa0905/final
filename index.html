@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1510" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>歌牌大作戰・絕句篇｜Tang Poetry Karuta</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game-canvas" width="1280" height="720" aria-label="歌牌大作戰・絕句篇"></canvas>
+  </main>
+
+  <!-- 行動裝置直式橫轉提示 -->
+  <div id="portrait-overlay" aria-live="polite">
+    <div class="portrait-card">
+      <div class="rotate-icon" aria-hidden="true">📱</div>
+      <h2>建議橫向遊玩體驗更佳</h2>
+      <p>將手機橫放可完整呈現古風書案 24 格牌陣與右側立軸放大鏡，點擊搶牌更順手。</p>
+      <button id="btn-dismiss-portrait" type="button">仍以直式繼續</button>
+    </div>
+  </div>
+
+  <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
