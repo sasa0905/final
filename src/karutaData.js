@@ -177,9 +177,17 @@ export function buildBoardSlots() {
 }
 
 export async function loadPoemsDataset() {
-  const res = await fetch('./data/poems.json');
+  // 同時相容 Vite/GitHub Actions (./data/poems.json) 與 GitHub Pages 直接部署 main 分支 (./public/data/poems.json)
+  let assetBase = '.';
+  let res = await fetch('./data/poems.json');
   if (!res.ok) {
-    throw new Error(`無法載入題庫 poems.json (${res.status})`);
+    const fallbackRes = await fetch('./public/data/poems.json');
+    if (fallbackRes.ok) {
+      assetBase = './public';
+      res = fallbackRes;
+    } else {
+      throw new Error(`無法載入題庫 poems.json (${res.status})`);
+    }
   }
   const raw = await res.json();
 
@@ -195,7 +203,7 @@ export async function loadPoemsDataset() {
     kimariji: '序詩',
     kimarijiMs: 1000,
     meaning: '開賽序詩，供選手適應讀手語速與節奏（不計分）。',
-    audio: introRaw.audio,
+    audio: `${assetBase}/${introRaw.audio}`,
   };
 
   const poems = raw.poems.map((item) => ({
@@ -209,8 +217,8 @@ export async function loadPoemsDataset() {
     kimariji: item.kimariji,
     kimarijiMs: item.kimarijiMs,
     meaning: item.meaning,
-    audio: item.audio,
+    audio: `${assetBase}/${item.audio}`,
   }));
 
-  return { introPoem, poems };
+  return { assetBase, introPoem, poems };
 }

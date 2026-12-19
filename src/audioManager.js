@@ -62,7 +62,10 @@ export class SoundBank {
 
     const loadOne = async (poem) => {
       try {
-        const res = await fetch(`./${poem.audio}`);
+        const audioUrl = poem.audio.startsWith('./') || poem.audio.startsWith('/')
+          ? poem.audio
+          : `./${poem.audio}`;
+        const res = await fetch(audioUrl);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const arrayBuf = await res.arrayBuffer();
         this.rawAudioData.set(poem.id, arrayBuf);
@@ -272,7 +275,10 @@ export class SoundBank {
 
   _playFallbackHtmlAudio(poem, seq) {
     try {
-      const audio = new Audio(`./${poem.audio}`);
+      const audioUrl = poem.audio.startsWith('./') || poem.audio.startsWith('/')
+        ? poem.audio
+        : `./${poem.audio}`;
+      const audio = new Audio(audioUrl);
       this._fallbackAudio = audio;
       this._fallbackBusy = true;
       audio.onended = () => {

@@ -146,14 +146,16 @@ export class KarutaWebApp {
   }
 
   async init() {
-    // 1. 優先載入封面，立即開始 60fps 渲染
-    this.coverImage = await loadImage('./web_assets/cover.jpg');
+    // 1. 立即啟動 60fps 渲染並偵測資源路徑（相容 GitHub Actions 與直接部署 main 分支）
     this._lastFrameT = nowSec();
     this._loop();
 
-    // 2. 載入唐詩題庫
     this.loadLabel = '正在載入唐詩題庫...';
-    const { introPoem, poems } = await loadPoemsDataset();
+    const { assetBase, introPoem, poems } = await loadPoemsDataset();
+    const imgBase = `${assetBase}/web_assets`;
+
+    // 2. 優先載入封面
+    this.coverImage = await loadImage(`${imgBase}/cover.jpg`);
 
     this.game = new KarutaGame({
       introPoem,
@@ -165,18 +167,17 @@ export class KarutaWebApp {
     });
 
     // 3. 並行預載網頁最佳化圖檔與 25 首 MP3 語音
-    const assetBase = './web_assets';
     const staticJobs = [
-      ['board_ui', `${assetBase}/board_ui.jpg`],
-      ['back', `${assetBase}/back.jpg`],
-      ['modal_setup', `${assetBase}/modal_setup.png`],
-      ['modal_pause', `${assetBase}/modal_pause.png`],
-      ['modal_rules_bg', `${assetBase}/modal_rules_bg.png`],
-      ['modal_win', `${assetBase}/modal_win.png`],
-      ['modal_lose', `${assetBase}/modal_lose.png`],
-      ['panel_frame', `${assetBase}/panel_frame.png`],
+      ['board_ui', `${imgBase}/board_ui.jpg`],
+      ['back', `${imgBase}/back.jpg`],
+      ['modal_setup', `${imgBase}/modal_setup.png`],
+      ['modal_pause', `${imgBase}/modal_pause.png`],
+      ['modal_rules_bg', `${imgBase}/modal_rules_bg.png`],
+      ['modal_win', `${imgBase}/modal_win.png`],
+      ['modal_lose', `${imgBase}/modal_lose.png`],
+      ['panel_frame', `${imgBase}/panel_frame.png`],
     ];
-    const cardJobs = poems.map((p) => [p.id, `${assetBase}/${p.id}.jpg`]);
+    const cardJobs = poems.map((p) => [p.id, `${imgBase}/${p.id}.jpg`]);
     const allImgJobs = [...staticJobs, ...cardJobs];
     const allAudioPoems = [introPoem, ...poems];
 
