@@ -300,6 +300,8 @@ export class KarutaWebApp {
 
       if (this.showCoverScreen) {
         this.sound.playSfx('place');
+        // 瀏覽器安全機制禁止未互動直接全螢幕，因此於首次點擊封面時自動進入全螢幕
+        this._requestFullscreenOnce();
         this.showCoverScreen = false;
         this.showSettingsModal = true;
         return;
@@ -380,6 +382,14 @@ export class KarutaWebApp {
     this.sound.muted = !this.sound.muted;
     if (this.sound.muted) {
       this.sound.stopPoemAudio();
+    }
+  }
+
+  _requestFullscreenOnce() {
+    if (document.fullscreenElement || !document.fullscreenEnabled) return;
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
     }
   }
 
